@@ -262,3 +262,21 @@ def collect_posts_and_comments(subreddit: str,
     comments_df = pd.concat(comment_dfs, ignore_index=True) if comment_dfs else pd.DataFrame()
     print(f"✅ Collection complete: {len(posts_df)} posts, {len(comments_df)} comments")
     return posts_df, comments_df
+
+def extract_domain(url):
+    """
+    Extract the primary domain name from a URL (e.g. 'dailywire.com')
+    """
+    try:
+        # Use urlparse to get domain name
+        # 'https://www.dailywire.com/news/...' -> 'www.dailywire.com'
+        netloc = urlparse(url).netloc
+        
+        # Remove the 'www.'
+        if netloc.startswith('www.'):
+            return netloc[4:]
+        else:
+            return netloc      
+    except Exception as e:
+        print(f"Failed to extract: {url}, {e}")
+        return None
