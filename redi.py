@@ -90,7 +90,6 @@ def authenticate_reddit() -> Dict[str, str]:
         print(f"Reddit login failed: {e}")
         raise
 
-
 def _extract_post_data(child_data: Dict[str, Any], endpoint: str, time_period: Optional[str] = None) -> Dict[str, Any]:
     """
     Extract post information from Reddit API response data.
@@ -113,7 +112,8 @@ def _extract_post_data(child_data: Dict[str, Any], endpoint: str, time_period: O
         'num_comments': post_data['num_comments'],
         'created_utc': post_data['created_utc'],
         'subreddit': post_data['subreddit'],
-        'url': f"https://reddit.com{post_data['permalink']}",
+        'permalink': f"https://reddit.com{post_data['permalink']}",
+        'url':post_data['url'],
         'upvote_ratio': post_data.get('upvote_ratio', None),
         'listing_type': f"{endpoint}" + (f"_{time_period}" if time_period else "")
     }
@@ -149,3 +149,116 @@ def fetch_posts_for_subreddit(subreddit: str,
     except requests.RequestException as e:
         print(f"Failed to extract posts of r/{subreddit}: {e}")
         return pd.DataFrame()
+
+def _extract_comment_data(comment: Dict[str, Any], post_id: str) -> Optional[Dict[str, Any]]:
+    """
+    Extract comment information from Reddit API response data.
+    
+    Args:
+        comment: Raw comment data from Reddit API
+        post_id: Post ID this comment belongs to
+        
+    Returns:
+        dict or None: Cleaned comment information, or None if comment should be skipped
+    """
+    # Skip "more comments" indicators
+    if comment['kind'] != 't1':
+        return None
+        
+    comment_data = comment['data']
+    
+    return {
+        'comment_id': comment_data['id'],
+        'post_id': post_id,
+        'author': comment_data.get('author', '[deleted]'),
+        'body': comment_data.get('body', '[deleted]'),
+        'score': comment_data.get('score', 0),
+        'created_utc': comment_data['created_utc']
+    }
+
+def fetch_comments_for_subreddit(subreddit: str, 
+                   post_id: str,
+                   headers: Optional[Dict[str, str]] = None) -> pd.DataFrame:
+    """
+    Fetch comments for a specific Reddit post.
+    
+    Args:
+        subreddit: Name of the subreddit (without r/)
+        post_id: Reddit post ID
+        headers: Authenticated headers (if None, will call authenticate_reddit())
+        
+    Returns:
+        pd.DataFrame: DataFrame containing comment data
+    """
+    if headers is None:
+        headers = authenticate_reddit()
+    
+    BASE_URL = "https://oauth.reddit.com"
+    url = f"{BASE_URL}/r/{subreddit}/comments/{post_id}"
+    
+    # Make the request
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+    data = response.json()
+    
+    # Comments are in the second element of the response
+    comments_data = data[1]['data']['children']
+    
+    # Extract comment data using list comprehension and filter out None values
+    comments = [
+        comment_info 
+        for comment in comments_data
+        if (comment_info := _extract_comment_data(comment, post_id)) is not None
+    ]
+    
+    # Create DataFrame
+    df = pd.DataFrame(comments)
+    if not df.empty:
+        df['created_datetime'] = pd.to_datetime(df['created_utc'], unit='s')
+    
+    # Column 'body' might be a list of strings.
+    # When that is the case, we need to join them together.
+    df['body'] = df['body'].apply(lambda x: '\n'.join(x) if isinstance(x, list) else x)
+
+    return df
+
+
+def collect_posts_and_comments(subreddit: str, 
+                               endpoint: str = "hot",
+                               time_period: Optional[str] = None,
+                               num_posts: int = 10) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Collect both posts and their comments from a subreddit.
+    
+    Args:
+        subreddit: Name of the subreddit (without r/)
+        endpoint: Endpoint to fetch from ('hot', 'top', 'new', etc.)
+        time_period: Time period for 'top' posts
+        num_posts: Number of posts to collect (and their comments)
+        
+    Returns:
+        tuple: (posts_df, comments_df)
+    """
+    # Authenticate once for all requests
+    headers = authenticate_reddit()
+    
+    # Fetch posts
+    posts_df = fetch_posts_for_subreddit(subreddit, endpoint, time_period, num_posts, headers)
+    
+    # Collect comments for each post
+    print(f"🔄 Collecting comments for {len(posts_df)} posts...")
+    
+    # Use list comprehension to collect all comment DataFrames
+    # Fetch comments for each post using list comprehension and tqdm
+    comment_dfs = [
+        df for df in tqdm(
+            (fetch_comments_for_subreddit(subreddit, post_id, headers) for post_id in posts_df['post_id']),
+            total=len(posts_df),
+            desc="📝 Fetching comments"
+        ) if not df.empty
+    ]
+    
+    # Combine all comments into a single DataFrame using pd.concat
+    comments_df = pd.concat(comment_dfs, ignore_index=True) if comment_dfs else pd.DataFrame()
+    print(f"✅ Collection complete: {len(posts_df)} posts, {len(comments_df)} comments")
+    return posts_df, comments_df
