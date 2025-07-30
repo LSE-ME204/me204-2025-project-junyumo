@@ -114,14 +114,13 @@ def _extract_post_data(child_data: Dict[str, Any], endpoint: str, time_period: O
         'subreddit': post_data['subreddit'],
         'permalink': f"https://reddit.com{post_data['permalink']}",
         'url':post_data['url'],
-        'upvote_ratio': post_data.get('upvote_ratio', None),
         'listing_type': f"{endpoint}" + (f"_{time_period}" if time_period else "")
     }
     
     
 def fetch_posts_for_subreddit(subreddit: str, 
                               endpoint: str = "hot", 
-                              limit: int = 25, 
+                              num_posts: int = 25, 
                               time_period: Optional[str] = None,
                               headers: Optional[Dict[str, str]] = None) -> pd.DataFrame:
     """
@@ -130,25 +129,44 @@ def fetch_posts_for_subreddit(subreddit: str,
     BASE_URL = "https://oauth.reddit.com"
     url = f"{BASE_URL}/r/{subreddit}/{endpoint}" 
     
+    all_posts = []
     # Set up parameters
-    params = {"limit": limit}
+    params = {
+        "limit": 100,  # Fetch max allowed per request
+        "after": None  # Start with no 'after' page
+    }
+
     if time_period and endpoint == "top":
         params['t'] = time_period
 
-    try:
-        response = requests.get(url, headers=headers, params=params)
-        response.raise_for_status()
-        data = response.json()
-        posts = [
-            _extract_post_data(child, endpoint, time_period)
-            for child in data['data']['children']
-        ]
+    while len(all_posts) < num_posts:
+        try:
+            response = requests.get(url, headers=headers, params=params)
+            response.raise_for_status()
+            data = response.json()['data']
+            
+            # Extract posts from the current page
+            posts_on_page = [
+                _extract_post_data(child, endpoint, time_period)
+                for child in data['children']
+            ]
+            all_posts.extend(posts_on_page)
 
-        df = pd.DataFrame(posts).assign(subreddit=subreddit)
-        return df
-    except requests.RequestException as e:
-        print(f"Failed to extract posts of r/{subreddit}: {e}")
-        return pd.DataFrame()
+            # Check if there's a next page
+            if data['after']:
+                params['after'] = data['after']
+            else:
+                print("No more pages to fetch.")
+                break  # Exit loop if no more pages
+            
+            # Respect Reddit's rate limits
+            time.sleep(1) 
+
+        except requests.RequestException as e:
+            print(f"Failed to extract posts from r/{subreddit}: {e}")
+            break
+    df = pd.DataFrame(all_posts[:num_posts]).assign(subreddit=subreddit)
+    return df
 
 def _extract_comment_data(comment: Dict[str, Any], post_id: str) -> Optional[Dict[str, Any]]:
     """
@@ -243,7 +261,7 @@ def collect_posts_and_comments(subreddit: str,
     headers = authenticate_reddit()
     
     # Fetch posts
-    posts_df = fetch_posts_for_subreddit(subreddit, endpoint, time_period, num_posts, headers)
+    posts_df = fetch_posts_for_subreddit(subreddit, endpoint, num_posts, time_period, headers)
     
     # Collect comments for each post
     print(f"🔄 Collecting comments for {len(posts_df)} posts...")
