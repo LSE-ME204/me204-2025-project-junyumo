@@ -1,2 +1,2 @@
 # My Project
-![**This is a Figure**]()
+![**This is a Figure**](./IMG_0081.png)
