@@ -6,10 +6,23 @@ format:
         self-contained: true
 theme: cosmo
 ---
-## The Echo Chamber Effect: How News Source Bias Shapes Online Communities ##
+## The Echo Chamber Effect - *How News Source Bias Shapes Online Communities?*
+#### Online communities with particular political leanings exhibit a high degree of ideological alignment with their preferred news sources
+
+---
+
+As public discussion increasingly takes place online, the polarization of news shared in online communities has become an ever more relevant concern in the real world. However, studying online news sharing at scale is challenging due to the massive volume of content that is shared by millions of users across thousands of communities. **Therefore, this project aims to focus on how news source bias shapes online communities.** 
+
+This project explores the intricate relationship between the political bias of news sources and the engagement they generate within online communities, and helps to understand how the perceived political leaning of a news source affects its reach and reception by using a dataset of four online forums.
+
+---
+
+To begin, I collected and processed a dataset of online posts, each linking to a news article. I then categorized the news sources based on their political bias (Left, Lean Left, Center, Lean Right, and Right) and their level of fact-based reporting. This allowed me to analyze how these factors correlate with various engagement metrics, such as comments, post scores, and likes.
 
 Story
 ![Posts and Community](./bar_chart.png)
+
+---
 
 Story
 ![Engagment and Like rate](./line_graph.png)
@@ -258,3 +271,9 @@ Story
     </tr>
   </tbody>
 </table>
+
+## Conclusion ##
+when community members continue to consume information that shares their own positions, their opinions are constantly repeated, amplified, and reinforced within the community.
+
+Reference:
+Political Bias and Factualness in News Sharing across more than 100,000 Online Communities
