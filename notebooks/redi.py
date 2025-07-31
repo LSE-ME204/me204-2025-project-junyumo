@@ -167,6 +167,7 @@ def fetch_posts_for_subreddit(subreddit: str,
     df = pd.DataFrame(all_posts[:num_posts]).assign(subreddit=subreddit)
     return df
 
+
 def _extract_comment_data(comment: Dict[str, Any], post_id: str) -> Optional[Dict[str, Any]]:
     """
     Extract comment information from Reddit API response data.
@@ -191,6 +192,7 @@ def _extract_comment_data(comment: Dict[str, Any], post_id: str) -> Optional[Dic
         'body': comment_data.get('body', '[deleted]'),
         'comment_score': comment_data.get('score', 0)
     }
+    
 
 def fetch_comments_for_subreddit(subreddit: str, 
                    post_id: str,
@@ -270,7 +272,7 @@ def collect_posts_and_comments(subreddit: str,
             desc="📝 Fetching comments"
         ) if not df.empty
     ]
-    
+   
     # Combine all comments into a single DataFrame using pd.concat
     comments_df = pd.concat(comment_dfs, ignore_index=True) if comment_dfs else pd.DataFrame()
     print(f"✅ Collection complete: {len(posts_df)} posts, {len(comments_df)} comments")
