@@ -108,13 +108,12 @@ def _extract_post_data(child_data: Dict[str, Any], endpoint: str, time_period: O
         'post_id': post_data['id'],
         'title': post_data['title'],
         'author': post_data['author'],
-        'score': post_data['score'],
+        'post_score': post_data['score'],
         'num_comments': post_data['num_comments'],
-        'created_utc': post_data['created_utc'],
-        'subreddit': post_data['subreddit'],
+        'community': post_data['subreddit'],
+        'upvote_ratio': post_data.get('upvote_ratio', None),
         'permalink': f"https://reddit.com{post_data['permalink']}",
-        'url':post_data['url'],
-        'listing_type': f"{endpoint}" + (f"_{time_period}" if time_period else "")
+        'url':post_data['url']
     }
     
     
@@ -160,7 +159,7 @@ def fetch_posts_for_subreddit(subreddit: str,
                 break  # Exit loop if no more pages
             
             # Respect Reddit's rate limits
-            time.sleep(1) 
+            time.sleep(0.5) 
 
         except requests.RequestException as e:
             print(f"Failed to extract posts from r/{subreddit}: {e}")
@@ -190,8 +189,7 @@ def _extract_comment_data(comment: Dict[str, Any], post_id: str) -> Optional[Dic
         'post_id': post_id,
         'author': comment_data.get('author', '[deleted]'),
         'body': comment_data.get('body', '[deleted]'),
-        'score': comment_data.get('score', 0),
-        'created_utc': comment_data['created_utc']
+        'comment_score': comment_data.get('score', 0)
     }
 
 def fetch_comments_for_subreddit(subreddit: str, 
@@ -231,9 +229,6 @@ def fetch_comments_for_subreddit(subreddit: str,
     
     # Create DataFrame
     df = pd.DataFrame(comments)
-    if not df.empty:
-        df['created_datetime'] = pd.to_datetime(df['created_utc'], unit='s')
-    
     # Column 'body' might be a list of strings.
     # When that is the case, we need to join them together.
     df['body'] = df['body'].apply(lambda x: '\n'.join(x) if isinstance(x, list) else x)
