@@ -48,7 +48,7 @@ pip install pandas matplotlib seaborn sqlalchemy
 
 This project uses the collected data from Reddit. The data includes 1000 posts and their related comments.
 
-As for the news sources, this project cited and used the csv file provided by a [Github open resource.](https://github.com/idiap/Factual-Reporting-and-Political-Bias-Web-Interactions.git) 
+As for the news sources, this project cited and used the csv file provided by a [Github open resource](https://github.com/idiap/Factual-Reporting-and-Political-Bias-Web-Interactions.git). 
 
 **Note:** API credentials are required as this data was collected from Reddit.
 
