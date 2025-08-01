@@ -1,0 +1,316 @@
+---
+title: "ME204 Final Project"
+format:
+    html:
+        code-fold: true
+        self-contained: true
+theme: cosmo
+---
+# The Echo Chamber Effect - ***How News Source Bias Shapes Online Communities?*** 
+- Online communities with **particular political leanings** exhibit **a high degree of ideological alignment with their preferred news sources.**
+
+## 🎯 Introduction 
+
+As public discussion increasingly takes place online, the polarization of news shared in online communities has become an ever more relevant concern in the real world. However, studying online news sharing at scale is challenging due to the massive volume of content that is shared by millions of users across thousands of communities. **Therefore, this project aims to focus on how news source bias shapes online communities.**
+
+This project explores the **intricate relationship between the political bias of news sources and the engagement they generate** within online communities, and helps to understand how the perceived political leaning of a news source affects its reach and reception by using a dataset of four online forums.
+
+---
+
+To begin, this project collected and processed a dataset of online posts and related comments, each linking to a news article. It then categorized the news sources based on their political bias (left, left-center, neutral, right-center, and right) and their level of fact-based reporting. This allowed the process of analyzing how these factors correlate with various engagement metrics, such as comments, post scores, and likes rates.
+
+## 📊 Findings:
+**The following visualizations and table provide a detailed insight of the users behaviour.**
+
+- Figure 1: Summary of Engagement Metrics by News Source Bias
+
+<!--Charts of news source bias-->
+<style type="text/css">
+#T_0f3d1 th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+  padding: 0.5em;
+  border-radius: 0.25em 0.25em 0 0;
+}
+#T_0f3d1 tr:nth-child(even) {
+  background-color: #fafafa;
+}
+#T_0f3d1_row0_col0, #T_0f3d1_row1_col0, #T_0f3d1_row2_col0, #T_0f3d1_row3_col0, #T_0f3d1_row4_col0 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+}
+#T_0f3d1_row0_col1 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #2373b6;
+  color: #f1f1f1;
+}
+#T_0f3d1_row0_col2 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #00441b;
+  color: #f1f1f1;
+}
+#T_0f3d1_row0_col3 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #97c6df;
+  color: #000000;
+}
+#T_0f3d1_row0_col4, #T_0f3d1_row0_col5 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #7f2704;
+  color: #f1f1f1;
+}
+#T_0f3d1_row1_col1, #T_0f3d1_row1_col3 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #08306b;
+  color: #f1f1f1;
+}
+#T_0f3d1_row1_col2 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #bce4b5;
+  color: #000000;
+}
+#T_0f3d1_row1_col4 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #fda762;
+  color: #000000;
+}
+#T_0f3d1_row1_col5 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #de5005;
+  color: #f1f1f1;
+}
+#T_0f3d1_row2_col1, #T_0f3d1_row2_col3 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #f7fbff;
+  color: #000000;
+}
+#T_0f3d1_row2_col2 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #cbebc5;
+  color: #000000;
+}
+#T_0f3d1_row2_col4 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #fd9e54;
+  color: #000000;
+}
+#T_0f3d1_row2_col5 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #d64701;
+  color: #f1f1f1;
+}
+#T_0f3d1_row3_col1 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #b8d5ea;
+  color: #000000;
+}
+#T_0f3d1_row3_col2 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #8bcf89;
+  color: #000000;
+}
+#T_0f3d1_row3_col3 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #99c7e0;
+  color: #000000;
+}
+#T_0f3d1_row3_col4 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #fdd1a4;
+  color: #000000;
+}
+#T_0f3d1_row3_col5 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #fdaf6c;
+  color: #000000;
+}
+#T_0f3d1_row4_col1 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #cee0f2;
+  color: #000000;
+}
+#T_0f3d1_row4_col2 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #f7fcf5;
+  color: #000000;
+}
+#T_0f3d1_row4_col3 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #71b1d7;
+  color: #f1f1f1;
+}
+#T_0f3d1_row4_col4, #T_0f3d1_row4_col5 {
+  text-align: center;
+  font-size: 0.85em;
+  padding: 0.5em;
+  border: 1px solid #ddd;
+  background-color: #fff5eb;
+  color: #000000;
+}
+</style>
+<table id="T_0f3d1">
+  <thead>
+    <tr>
+      <th id="T_0f3d1_level0_col0" class="col_heading level0 col0" >News_source_bias</th>
+      <th id="T_0f3d1_level0_col1" class="col_heading level0 col1" >total_comments</th>
+      <th id="T_0f3d1_level0_col2" class="col_heading level0 col2" >mean_post_score</th>
+      <th id="T_0f3d1_level0_col3" class="col_heading level0 col3" >post_count</th>
+      <th id="T_0f3d1_level0_col4" class="col_heading level0 col4" >Engagement_rate</th>
+      <th id="T_0f3d1_level0_col5" class="col_heading level0 col5" >Mean_Like_rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td id="T_0f3d1_row0_col0" class="data row0 col0" >left</td>
+      <td id="T_0f3d1_row0_col1" class="data row0 col1" >7195</td>
+      <td id="T_0f3d1_row0_col2" class="data row0 col2" >21108.89</td>
+      <td id="T_0f3d1_row0_col3" class="data row0 col3" >113</td>
+      <td id="T_0f3d1_row0_col4" class="data row0 col4" >63.67</td>
+      <td id="T_0f3d1_row0_col5" class="data row0 col5" >96.62</td>
+    </tr>
+    <tr>
+      <td id="T_0f3d1_row1_col0" class="data row1 col0" >left-center</td>
+      <td id="T_0f3d1_row1_col1" class="data row1 col1" >9390</td>
+      <td id="T_0f3d1_row1_col2" class="data row1 col2" >7322.71</td>
+      <td id="T_0f3d1_row1_col3" class="data row1 col3" >249</td>
+      <td id="T_0f3d1_row1_col4" class="data row1 col4" >37.71</td>
+      <td id="T_0f3d1_row1_col5" class="data row1 col5" >94.34</td>
+    </tr>
+    <tr>
+      <td id="T_0f3d1_row2_col0" class="data row2 col0" >neutral</td>
+      <td id="T_0f3d1_row2_col1" class="data row2 col1" >980</td>
+      <td id="T_0f3d1_row2_col2" class="data row2 col2" >6275.60</td>
+      <td id="T_0f3d1_row2_col3" class="data row2 col3" >25</td>
+      <td id="T_0f3d1_row2_col4" class="data row2 col4" >39.20</td>
+      <td id="T_0f3d1_row2_col5" class="data row2 col5" >94.64</td>
+    </tr>
+    <tr>
+      <td id="T_0f3d1_row3_col0" class="data row3 col0" >right-center</td>
+      <td id="T_0f3d1_row3_col1" class="data row3 col1" >3467</td>
+      <td id="T_0f3d1_row3_col2" class="data row3 col2" >10167.23</td>
+      <td id="T_0f3d1_row3_col3" class="data row3 col3" >112</td>
+      <td id="T_0f3d1_row3_col4" class="data row3 col4" >30.96</td>
+      <td id="T_0f3d1_row3_col5" class="data row3 col5" >91.51</td>
+    </tr>
+    <tr>
+      <td id="T_0f3d1_row4_col0" class="data row4 col0" >right</td>
+      <td id="T_0f3d1_row4_col1" class="data row4 col1" >2731</td>
+      <td id="T_0f3d1_row4_col2" class="data row4 col2" >1740.60</td>
+      <td id="T_0f3d1_row4_col3" class="data row4 col3" >134</td>
+      <td id="T_0f3d1_row4_col4" class="data row4 col4" >20.38</td>
+      <td id="T_0f3d1_row4_col5" class="data row4 col5" >88.46</td>
+    </tr>
+  </tbody>
+</table>
+
+
+This table provides a summary of key engagement metrics, aggregated by the political bias of the news sources. It shows that sources categorized as "left-center" tend to receive more comments and posts, while source "left" receive higher average post scores, greater engagement and like rates compared to other sources.
+
+---
+
+- Figure 2: Post Distribution by Community and Bias
+
+![Posts and Community](../bar_chart.png)
+
+This chart illustrates how the distribution of news source biases can vary significantly between different online communities. For example, community "politics" not only has a higher overall volume of posts but also a more pronounced presence of "left" and "left-center" sources compared to other communities. This suggests that different communities may have distinct political leanings, which in turn influences the content that is shared and discussed.
+
+---
+
+- Figure 3: Engagement Rate and Mean Like Rate by News Source Bias
+
+![Engagment and Like rate](../line_graph.png)
+
+This line chart visualizes the relationship between news source bias and user engagement. It clearly shows that engagement and like rates are not uniform across the political spectrum. The data indicates that "left" sources garner the highest engagement and like rates, while "right" sources receive the least. This could imply that content with a clearer and extreme political leaning is not always likely to provoke a reaction from users. However, we can assume that engagement rate and like rate are positively correlated to a certain extent.
+
+---
+
+- Figure 4: Top 15 News Sources by Post Count
+
+![News Source Distribution (Top 15) - **Click on the news source on the y-axis to view it.**](../news_source.png)
+
+This chart displays the 15 news sources that were most frequently posted in the analyzed communities. The dominance of a few sources suggests that the information landscape within these communities may be concentrated, potentially limiting the diversity of perspectives available to users. The prevalence of certain sources can be a powerful factor in shaping the opinions and discussions within a community. What's more, it is worth to noting that most of the news source credibility ratings are mixed facts.
+
+## 📈 Conclusion 
+The evidence from this analysis strongly suggests that **the political bias of a news source is a significant factor in its dissemination and reception within online communities.** The findings reveal a tendency for higher engagement with sources that have a clear political leaning in the left and left-center communities. **Furthermore, the distribution of news sources is not uniform across different communities,** indicating the presence of distinct online ecosystems has its own infosphere. 
+
+These patterns have important implications for our understanding of online discourse. The preference for ideologically aligned content can contribute to the **Echo Chambers Effect,** where users are primarily exposed to information that confirms their existing beliefs. **When community members continue to consume information that shares their own positions, their opinions are constantly repeated, amplified, and reinforced within the community.** This, in turn, can foster polarization and make it more difficult for individuals to engage in constructive dialogue with those who hold different views. Understanding these dynamics is the first step toward promoting healthier and more diverse online information environments.
+
+## 🛠️ Limitations ##
+While this analysis offers valuable insights into the dissemination of politically biased news and user engagement in online communities, its conclusions are subject to several limitations:
+- **Data and Methodological Constraints:** The study's generalizability is limited by its specific data scope (communities, news sources, and timeframe) and by the methodologies used to classify bias and measure engagement.
+- **Insufficient Analytical Depth:** The analysis prioritizes political bias, overlooking the factual accuracy of content, the diverse motivations behind user behavior (such as personal interests or algorithmic recommendations), and the specific impact of information concentration on user opinions.
+- **Lack of Causal Explanation and Solutions:** The research identifies phenomena like "echo chambers" but does not deeply explore their formation mechanisms or propose effective mitigation strategies.
+
+Future research must address these areas to build a more comprehensive understanding of the online information ecosystem.
+
+## 📄 Reference ##
+[*Political Bias and Factualness in News Sharing across more than 100,000 Online Communities*](https://arxiv.org/abs/2102.08537)
+
+---
+
+**Author:** Junyu MO        
+**Course:** ME204 - Data Engineering for the Social World  
+**Institution:** London School of Economics  
+**Date:** July & August 2025

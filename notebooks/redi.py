@@ -1,21 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-echo_chamber_analyzer.py - 一个完整的Reddit回音室效应分析脚本
+redi.py - A complete data collection script for Reddit
 
-本项目旨在通过分析和对比美国与英国的四个政治性社群
-(r/Conservative, r/politics, r/unitedkingdom, r/ukpolitics)
-的信息来源，来量化“回音室效应”。
+It will automatically complete the following workflow:
+1.  Securely load credentials from the .env file and log in to the Reddit API.
+2.  Scrape a specified number of top posts from the designed communities.
+3.  Extract the news domain names from the post links and clean them.
 
-它会自动完成以下工作流程：
-1.  安全地从.env文件加载凭证并登录Reddit API。
-2.  从上述四个社群抓取指定数量的热门帖子。
-3.  提取帖子链接中的新闻域名并进行清洗。
-4.  加载AllSides的媒体偏见评级数据。
-5.  将抓取到的域名与AllSides评级进行匹配。
-6.  计算每个社群中不同政治倾向信息源的分布。
-
-作者: Terry MO
-创建日期: 2025年7月29日
+Author: Terry MO
 """
 
 import os
