@@ -41,8 +41,6 @@ project-sample/
 
 ### Installation
 ```bash
-git clone [your-repo-url]
-cd project-sample
 pip install pandas matplotlib seaborn sqlalchemy
 ```
 
