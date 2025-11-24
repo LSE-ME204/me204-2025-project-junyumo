@@ -1,5 +1,5 @@
 ---
-title: "ME204 Final Project"
+title: "Academic Project"
 format:
     html:
         code-fold: true
@@ -22,192 +22,106 @@ To begin, this project collected and processed a dataset of online posts and rel
 ## 📊 Findings:
 **The following visualizations and table provide a detailed insight of the users behaviour.**
 
-- Figure 1: Summary of Engagement Metrics by News Source Bias
+- **Figure 1: Summary of Engagement Metrics by News Source Bias**
 
 <!--Charts of news source bias-->
 <style type="text/css">
 #T_0f3d1 th {
-  background-color: #f8f9fa;
-  font-weight: bold;
-  padding: 0.5em;
-  border-radius: 0.25em 0.25em 0 0;
+  background-color: #ffffff;
+  color: #2d3748;
+  font-weight: 600;
+  padding: 1em;
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  border-radius: 0;
 }
 #T_0f3d1 tr:nth-child(even) {
-  background-color: #fafafa;
+  background-color: #f8fafc;
 }
 #T_0f3d1_row0_col0, #T_0f3d1_row1_col0, #T_0f3d1_row2_col0, #T_0f3d1_row3_col0, #T_0f3d1_row4_col0 {
   text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
+  font-size: 0.9em;
+  padding: 0.8em;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  color: #4a5568;
+  font-weight: 600;
 }
-#T_0f3d1_row0_col1 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #2373b6;
-  color: #f1f1f1;
-}
-#T_0f3d1_row0_col2 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #00441b;
-  color: #f1f1f1;
-}
-#T_0f3d1_row0_col3 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #97c6df;
-  color: #000000;
-}
-#T_0f3d1_row0_col4, #T_0f3d1_row0_col5 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #7f2704;
-  color: #f1f1f1;
-}
+
+/* High values - Red (#f06868) */
+#T_0f3d1_row0_col1, #T_0f3d1_row0_col2, #T_0f3d1_row0_col4, #T_0f3d1_row0_col5,
 #T_0f3d1_row1_col1, #T_0f3d1_row1_col3 {
   text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #08306b;
-  color: #f1f1f1;
+  font-size: 0.9em;
+  padding: 0.8em;
+  border: 1px solid #e2e8f0;
+  background-color: #f06868;
+  color: white;
+  font-weight: 500;
 }
-#T_0f3d1_row1_col2 {
+
+/* Medium values - Orange (#fab57a) */
+#T_0f3d1_row0_col3, #T_0f3d1_row1_col4, #T_0f3d1_row1_col5,
+#T_0f3d1_row2_col4, #T_0f3d1_row2_col5, #T_0f3d1_row3_col1,
+#T_0f3d1_row3_col2, #T_0f3d1_row3_col3, #T_0f3d1_row3_col4,
+#T_0f3d1_row3_col5, #T_0f3d1_row4_col3 {
   text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #bce4b5;
-  color: #000000;
+  font-size: 0.9em;
+  padding: 0.8em;
+  border: 1px solid #e2e8f0;
+  background-color: #fab57a;
+  color: white;
+  font-weight: 500;
 }
-#T_0f3d1_row1_col4 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #fda762;
-  color: #000000;
-}
-#T_0f3d1_row1_col5 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #de5005;
-  color: #f1f1f1;
-}
-#T_0f3d1_row2_col1, #T_0f3d1_row2_col3 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #f7fbff;
-  color: #000000;
-}
-#T_0f3d1_row2_col2 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #cbebc5;
-  color: #000000;
-}
-#T_0f3d1_row2_col4 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #fd9e54;
-  color: #000000;
-}
-#T_0f3d1_row2_col5 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #d64701;
-  color: #f1f1f1;
-}
-#T_0f3d1_row3_col1 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #b8d5ea;
-  color: #000000;
-}
-#T_0f3d1_row3_col2 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #8bcf89;
-  color: #000000;
-}
-#T_0f3d1_row3_col3 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #99c7e0;
-  color: #000000;
-}
-#T_0f3d1_row3_col4 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #fdd1a4;
-  color: #000000;
-}
-#T_0f3d1_row3_col5 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #fdaf6c;
-  color: #000000;
-}
-#T_0f3d1_row4_col1 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #cee0f2;
-  color: #000000;
-}
-#T_0f3d1_row4_col2 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #f7fcf5;
-  color: #000000;
-}
-#T_0f3d1_row4_col3 {
-  text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #71b1d7;
-  color: #f1f1f1;
-}
+
+/* Low values - Blue (#7dace4) */
+#T_0f3d1_row1_col2, #T_0f3d1_row2_col1, #T_0f3d1_row2_col2,
+#T_0f3d1_row2_col3, #T_0f3d1_row4_col1, #T_0f3d1_row4_col2,
 #T_0f3d1_row4_col4, #T_0f3d1_row4_col5 {
   text-align: center;
-  font-size: 0.85em;
-  padding: 0.5em;
-  border: 1px solid #ddd;
-  background-color: #fff5eb;
-  color: #000000;
+  font-size: 0.9em;
+  padding: 0.8em;
+  border: 1px solid #e2e8f0;
+  background-color: #1e56a0;
+  color: white;
+  font-weight: 500;
+}
+
+#T_0f3d1 {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+  margin: 1em 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-radius: 0;
+  overflow-x: auto;
+  display: block;
+  white-space: nowrap;
+}
+
+/* Responsive design for mobile devices */
+@media screen and (max-width: 768px) {
+  #T_0f3d1 {
+    font-size: 0.8em;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  #T_0f3d1 th, #T_0f3d1 td {
+    padding: 0.5em !important;
+    font-size: 0.75em !important;
+    min-width: 80px;
+  }
+  
+  #T_0f3d1_row0_col0, #T_0f3d1_row1_col0, #T_0f3d1_row2_col0, 
+  #T_0f3d1_row3_col0, #T_0f3d1_row4_col0 {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: #f8fafc !important;
+  }
 }
 </style>
 <table id="T_0f3d1">
@@ -288,7 +202,7 @@ This line chart visualizes the relationship between news source bias and user en
 
 - Figure 4: Top 15 News Sources by Post Count
 
-![News Source Distribution (Top 15) - **Click on the news source on the y-axis to view it.**](../news_source.png)
+![News Source Distribution (Top 15)](../news_source.png)
 
 This chart displays the 15 news sources that were most frequently posted in the analyzed communities. The dominance of a few sources suggests that the information landscape within these communities may be concentrated, potentially limiting the diversity of perspectives available to users. The prevalence of certain sources can be a powerful factor in shaping the opinions and discussions within a community. What's more, it is worth to noting that most of the news source credibility ratings are mixed facts.
 
@@ -315,5 +229,5 @@ Future research must address these areas to build a more comprehensive understan
 
 **Author:** Junyu MO        
 **Course:** ME204 - Data Engineering for the Social World  
-**Institution:** London School of Economics  
+**Institution:** London School of Economics and Political Science
 **Date:** July & August 2025
