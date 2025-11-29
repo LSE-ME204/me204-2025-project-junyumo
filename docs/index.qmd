@@ -228,9 +228,6 @@ Weld, G., Glenski, M., & Althoff, T. (2022). Political Bias and Factualness in N
 ---
 
 **Author:** Junyu MO  
-
 **Course:** ME204 - Data Engineering for the Social World 
-
 **Institution:** London Sch of Economics and Political Sci
-
 **Date:** July & August 2025
