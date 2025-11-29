@@ -223,11 +223,14 @@ While this analysis offers valuable insights into the dissemination of political
 Future research must address these areas to build a more comprehensive understanding of the online information ecosystem.
 
 ## 📄 Reference ##
-[*Political Bias and Factualness in News Sharing across more than 100,000 Online Communities*](https://arxiv.org/abs/2102.08537)
+Weld, G., Glenski, M., & Althoff, T. (2022). Political Bias and Factualness in News Sharing across more than 100,000 Online Communities. [*arXiv.Org*.](https://arxiv.org/abs/2102.08537)
 
 ---
 
-**Author:** Junyu MO        
-**Course:** ME204 - Data Engineering for the Social World  
+**Author:** Junyu MO  
+
+**Course:** ME204 - Data Engineering for the Social World 
+
 **Institution:** London School of Economics and Political Science
+
 **Date:** July & August 2025
