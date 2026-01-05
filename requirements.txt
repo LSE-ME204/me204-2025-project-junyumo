@@ -1,0 +1,24 @@
+# Core dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Database
+sqlalchemy>=2.0.0
+
+# Reddit API
+praw>=7.7.0
+
+# Jupyter notebooks
+jupyter>=1.0.0
+ipykernel>=6.22.0
+
+# Data processing
+python-dotenv>=1.0.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Documentation (optional)
+quarto>=0.2.0
