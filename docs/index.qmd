@@ -186,7 +186,7 @@ This table provides a summary of key engagement metrics, aggregated by the polit
 
 - Figure 2: Post Distribution by Community and Bias
 
-![Posts and Community](../bar_chart.png)
+![Posts and Community](assets/bar_chart.png)
 
 This chart illustrates how the distribution of news source biases can vary significantly between different online communities. For example, community "politics" not only has a higher overall volume of posts but also a more pronounced presence of "left" and "left-center" sources compared to other communities. This suggests that different communities may have distinct political leanings, which in turn influences the content that is shared and discussed.
 
@@ -194,7 +194,7 @@ This chart illustrates how the distribution of news source biases can vary signi
 
 - Figure 3: Engagement Rate and Mean Like Rate by News Source Bias
 
-![Engagment and Like rate](../line_graph.png)
+![Engagment and Like rate](assets/line_graph.png)
 
 This line chart visualizes the relationship between news source bias and user engagement. It clearly shows that engagement and like rates are not uniform across the political spectrum. The data indicates that "left" sources garner the highest engagement and like rates, while "right" sources receive the least. This could imply that content with a clearer and extreme political leaning is not always likely to provoke a reaction from users. However, we can assume that engagement rate and like rate are positively correlated to a certain extent.
 
@@ -202,12 +202,12 @@ This line chart visualizes the relationship between news source bias and user en
 
 - Figure 4: Top 15 News Sources by Post Count
 
-![News Source Distribution (Top 15)](../news_source.png)
+![News Source Distribution (Top 15)](assets/news_source.png)
 
 This chart displays the 15 news sources that were most frequently posted in the analyzed communities. The dominance of a few sources suggests that the information landscape within these communities may be concentrated, potentially limiting the diversity of perspectives available to users. The prevalence of certain sources can be a powerful factor in shaping the opinions and discussions within a community. What's more, it is worth to noting that most of the news source credibility ratings are mixed facts.
 
 ## 📈 Conclusion 
-The evidence from this analysis strongly suggests that **the political bias of a news source is a significant factor in its dissemination and reception within online communities.** The findings reveal a tendency for higher engagement with sources that have a clear political leaning in the left and left-center communities. **Furthermore, the distribution of news sources is not uniform across different communities,** indicating the presence of distinct online ecosystems has its own infosphere. 
+The evidence from this analysis strongly suggests that **the political bias of a news source is a significant factor in its dissemination and reception within online communities.** The findings reveal a tendency for higher engagement with sources that have a clear political leaning in the left and left-center communities. **Furthermore, the distribution of news sources is not uniform across different communities,** indicating the presence of distinct online ecosystems has its own infosphere. 
 
 These patterns have important implications for our understanding of online discourse. The preference for ideologically aligned content can contribute to the **Echo Chambers Effect,** where users are primarily exposed to information that confirms their existing beliefs. **When community members continue to consume information that shares their own positions, their opinions are constantly repeated, amplified, and reinforced within the community.** This, in turn, can foster polarization and make it more difficult for individuals to engage in constructive dialogue with those who hold different views. Understanding these dynamics is the first step toward promoting healthier and more diverse online information environments.
 
